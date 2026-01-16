@@ -1,0 +1,191 @@
+body {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    background-size: 400% 400%;
+    animation: fondo 12s ease infinite;
+}
+
+@keyframes fondo {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 5;
+    backdrop-filter: blur(2px);
+    max-width: 360px;
+    transition: max-height 0.8s ease, padding 0.6s ease;
+}
+
+.container.expandido {
+    max-height: 1000px;
+}
+
+h1 {
+    color: #ff4d6d;
+    font-family: 'Playfair Display', serif;
+}
+
+p {
+    font-size: 19px;
+    color: #333;
+    min-height: 70px;
+    animation: aparecer 1s ease;
+    letter-spacing: 0.5px;
+}
+
+button {
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    background: #ff2f5b;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.5);
+}
+
+.corazon {
+    position: fixed;
+    color: #ff4d6d;
+    font-size: 35px;
+    animation: flotar 14s linear forwards;
+    pointer-events: none;
+    bottom: -60px;
+    z-index: 1;
+}
+
+@keyframes flotar {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-120vh) scale(1.6);
+        opacity: 0;
+    }
+}
+
+.fade {
+    animation: aparecer 1.2s ease forwards;
+}
+
+@keyframes aparecer {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95); 
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1.02);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+.oculto {
+    display: none;
+}
+
+#sorpresa {
+    margin-top: 20px;
+    animation: aparecer 2s ease;
+}
+
+#cartaContainer {
+    margin-top: 25px;
+    animation: aparecer 2s ease;
+}
+
+.foto {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: block;
+    margin: 0 auto 15px;
+}
+
+.carta {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: #555;
+    line-height: 1.7;
+    white-space: pre-line;
+    margin-top: 10px;
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+}
+
+.brillo {
+    position: fixed;
+    font-size: 25px;
+    opacity: 0.6;
+    animation: brilloFlotar 10s linear forwards;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes brilloFlotar {
+    from {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at left, rgba(255,255,255,0.18), transparent 60%), radial-gradient(circle at right, rgba(255,255,255,0.18), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.desaparecer {
+    animation: desaparecer 1.4s ease forwards;
+}
+
+@keyframes desaparecer {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
